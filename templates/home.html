@@ -16,7 +16,6 @@
             --border: #e2e8f0;
             --ring: rgba(79, 70, 229, 0.25);
             --shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
-            --content-max-width: 80rem;
         }
 
         *,
@@ -28,36 +27,29 @@
         body {
             margin: 0;
             min-height: 100vh;
-            padding: 2.5rem 2rem 3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.25rem;
             font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
             color: var(--text);
             background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 45%);
         }
 
-        .content {
-            width: min(100%, var(--content-max-width));
-            margin: 0 auto;
+        .hero {
+            width: min(100%, 36rem);
+            text-align: center;
         }
 
         header {
             margin-bottom: 2.5rem;
         }
 
-        .page-header {
-            display: flex;
-            align-items: flex-start;
-            justify-content: space-between;
-            gap: 1.5rem;
-        }
-
-        .page-header__titles {
-            flex: 1;
-            min-width: 0;
-        }
-
         .page-header__source {
             flex-shrink: 0;
-            width: min(100%, 300px);
+            border-right: 1px solid var(--border);
+            padding-right: 0.75rem;
+            margin-right: 0.25rem;
         }
 
         .page-header__source label {
@@ -72,14 +64,14 @@
 
         header h1 {
             margin: 0 0 0.625rem;
-            font-size: clamp(2rem, 5vw, 2.75rem);
+            font-size: clamp(2.25rem, 6vw, 3.25rem);
             font-weight: 700;
             letter-spacing: -0.03em;
         }
 
         header p {
-            margin: 0;
-            max-width: 40rem;
+            margin: 0 auto;
+            max-width: 28rem;
             color: var(--muted);
             font-size: 1.0625rem;
             line-height: 1.5;
@@ -112,27 +104,35 @@
         }
 
         .search-controls {
-            display: block;
+            width: 100%;
         }
 
         .site-select {
-            width: 100%;
-            max-width: 300px;
-            border: 1px solid var(--border);
-            border-radius: 999px;
-            padding: 0.75rem 1.25rem;
-            background: var(--surface);
+            width: auto;
+            max-width: 9.5rem;
+            border: none;
+            border-radius: 0;
+            padding: 0.5rem 0.25rem 0.5rem 0.75rem;
+            background: transparent;
             font: inherit;
-            font-size: 0.9375rem;
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--muted);
+            box-shadow: none;
+            cursor: pointer;
+            outline: none;
+        }
+
+        .site-select:focus {
             color: var(--text);
-            box-shadow: var(--shadow);
         }
 
         .search-bar {
             display: flex;
             align-items: center;
             gap: 0.625rem;
-            padding: 0.5rem 0.5rem 0.5rem 1.25rem;
+            width: 100%;
+            padding: 0.5rem 0.5rem 0.5rem 0.5rem;
             background: var(--surface);
             border: 1px solid var(--border);
             border-radius: 999px;
@@ -183,24 +183,25 @@
             transform: scale(0.98);
         }
 
-        @media (max-width: 640px) {
-            .page-header {
-                flex-direction: column;
-                align-items: stretch;
+        @media (max-width: 540px) {
+            .search-bar {
+                flex-wrap: wrap;
+                border-radius: 1.25rem;
+                padding: 0.875rem;
             }
 
             .page-header__source {
                 width: 100%;
-                max-width: 300px;
+                border-right: none;
+                border-bottom: 1px solid var(--border);
+                padding: 0 0 0.75rem;
+                margin: 0 0 0.25rem;
             }
-        }
 
-        @media (max-width: 540px) {
-            .search-bar {
-                flex-direction: column;
-                align-items: stretch;
-                border-radius: 1.25rem;
-                padding: 0.875rem;
+            .site-select {
+                width: 100%;
+                max-width: none;
+                padding: 0;
             }
 
             search input[type="search"] {
@@ -214,22 +215,12 @@
     </style>
 </head>
 <body>
-    <div class="content">
+    <div class="hero">
     <search role="search" aria-label="Site search">
         <form action="/search" method="get">
-            <header class="page-header">
-                <div class="page-header__titles">
-                    <h1>{{ title }}</h1>
-                    <p>{{ tagline }}</p>
-                </div>
-                <div class="page-header__source">
-                    <label for="site">Source</label>
-                    <select id="site" name="site" class="site-select">
-                        {% for scraper in scrapers %}
-                        <option value="{{ scraper.id }}" {% if scraper.id == default_site %}selected{% endif %}>{{ scraper.name }}</option>
-                        {% endfor %}
-                    </select>
-                </div>
+            <header>
+                <h1>{{ title }}</h1>
+                <p>{{ tagline }}</p>
             </header>
 
             <main>
@@ -238,6 +229,14 @@
 
                     <div class="search-controls">
                         <div class="search-bar">
+                            <div class="page-header__source">
+                                <label for="site" class="visually-hidden">Source</label>
+                                <select id="site" name="site" class="site-select">
+                                    {% for scraper in scrapers %}
+                                    <option value="{{ scraper.id }}" {% if scraper.id == default_site %}selected{% endif %}>{{ scraper.name }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
                             <label for="q" class="visually-hidden">Keywords</label>
                             <input
                                 type="search"
