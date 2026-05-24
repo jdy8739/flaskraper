@@ -3,4 +3,7 @@ from flaskraper import create_app
 app = create_app()
 
 if __name__ == "__main__":
-    app.run("localhost", 3333)
+    import os
+
+    port = int(os.environ.get("PORT", 3333))
+    app.run(host="0.0.0.0", port=port)
