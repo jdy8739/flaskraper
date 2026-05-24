@@ -5,6 +5,10 @@ from flaskraper.scrapers.berlin_startup_jobs import (
     scrap_jobs_in_berlinstartupjobs,
     scrap_pages_in_berlinstartupjobs,
 )
+from flaskraper.scrapers.web3_careers import (
+    scrap_jobs_in_web3careers,
+    scrap_pages_in_web3careers,
+)
 
 BuildUrl = Callable[[str], str]
 ScrapPages = Callable
@@ -33,14 +37,14 @@ SCRAPERS: dict[str, ScraperConfig] = {
         scrap_jobs=scrap_jobs_in_berlinstartupjobs,
         search_placeholder="Try python, javascript, or typescript",
     ),
-    # Add new sites here:
-    # "othersite": ScraperConfig(
-    #     id="othersite",
-    #     name="Other Site",
-    #     build_url=lambda query: f"https://example.com/search?q={query}",
-    #     scrap_pages=scrap_pages_in_othersite,
-    #     scrap_jobs=scrap_jobs_in_othersite,
-    # ),
+    "web3careers": ScraperConfig(
+        id="web3careers",
+        name="Web3 Careers",
+        build_url=lambda query: f"https://web3.career/{query}-jobs",
+        scrap_pages=scrap_pages_in_web3careers,
+        scrap_jobs=scrap_jobs_in_web3careers,
+        search_placeholder="Try python, rust, or solidity",
+    ),
 }
 
 
