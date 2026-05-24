@@ -273,19 +273,25 @@
         }
 
         .results-table .col-title {
-            width: 22%;
-        }
-
-        .results-table .col-company {
             width: 18%;
         }
 
+        .results-table .col-company {
+            width: 15%;
+        }
+
         .results-table .col-description {
-            width: 40%;
+            width: auto;
         }
 
         .results-table .col-link {
-            width: 20%;
+            width: 7rem;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .results-table th.col-link {
+            text-align: right;
         }
 
         .results-table a {
@@ -315,6 +321,19 @@
             white-space: nowrap;
             color: var(--muted);
             line-height: 1.5;
+        }
+
+        .results-table .job-description {
+            margin: 0;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--muted);
+            line-height: 1.5;
+        }
+
+        .results-table .job-link {
+            font-weight: 600;
         }
 
         @media (max-width: 640px) {
@@ -418,13 +437,13 @@
                                 </td>
                                 <td class="col-description">
                                     {% if job.description %}
-                                    <span class="ellipsis" title="{{ job.description }}">{{ job.description }}</span>
+                                    <p class="job-description" title="{{ job.description }}">{{ job.description }}</p>
                                     {% else %}
-                                    <span class="ellipsis">—</span>
+                                    <p class="job-description">—</p>
                                     {% endif %}
                                 </td>
                                 <td class="col-link">
-                                    <a class="ellipsis" href="{{ job.link }}" target="_blank" rel="noopener noreferrer" title="{{ job.link }}">View job</a>
+                                    <a class="job-link" href="{{ job.link }}" target="_blank" rel="noopener noreferrer">View job &rarr;</a>
                                 </td>
                             </tr>
                             {% endfor %}
