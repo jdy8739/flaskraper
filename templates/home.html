@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Flask Scraper</title>
+    <title>{{ title }}</title>
     <style>
         :root {
             --bg-top: #eef2ff;
@@ -16,6 +16,7 @@
             --border: #e2e8f0;
             --ring: rgba(79, 70, 229, 0.25);
             --shadow: 0 10px 40px rgba(15, 23, 42, 0.08);
+            --content-max-width: 80rem;
         }
 
         *,
@@ -27,19 +28,46 @@
         body {
             margin: 0;
             min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem 1.25rem;
+            padding: 2.5rem 2rem 3rem;
             font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
             color: var(--text);
             background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 45%);
         }
 
+        .content {
+            width: min(100%, var(--content-max-width));
+            margin: 0 auto;
+        }
+
         header {
-            text-align: center;
             margin-bottom: 2.5rem;
+        }
+
+        .page-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 1.5rem;
+        }
+
+        .page-header__titles {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .page-header__source {
+            flex-shrink: 0;
+            width: min(100%, 300px);
+        }
+
+        .page-header__source label {
+            display: block;
+            margin-bottom: 0.375rem;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            color: var(--muted);
         }
 
         header h1 {
@@ -51,14 +79,14 @@
 
         header p {
             margin: 0;
-            max-width: 28rem;
+            max-width: 40rem;
             color: var(--muted);
             font-size: 1.0625rem;
             line-height: 1.5;
         }
 
         main {
-            width: min(100%, 36rem);
+            width: 100%;
         }
 
         section {
@@ -81,6 +109,23 @@
             border: none;
             padding: 0;
             margin: 0;
+        }
+
+        .search-controls {
+            display: block;
+        }
+
+        .site-select {
+            width: 100%;
+            max-width: 300px;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            padding: 0.75rem 1.25rem;
+            background: var(--surface);
+            font: inherit;
+            font-size: 0.9375rem;
+            color: var(--text);
+            box-shadow: var(--shadow);
         }
 
         .search-bar {
@@ -138,6 +183,18 @@
             transform: scale(0.98);
         }
 
+        @media (max-width: 640px) {
+            .page-header {
+                flex-direction: column;
+                align-items: stretch;
+            }
+
+            .page-header__source {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
         @media (max-width: 540px) {
             .search-bar {
                 flex-direction: column;
@@ -157,36 +214,46 @@
     </style>
 </head>
 <body>
-    <header>
-        <h1>Flask Scraper</h1>
-        <p>Search the web for content to scrape.</p>
-    </header>
+    <div class="content">
+    <search role="search" aria-label="Site search">
+        <form action="/search" method="get">
+            <header class="page-header">
+                <div class="page-header__titles">
+                    <h1>{{ title }}</h1>
+                    <p>{{ tagline }}</p>
+                </div>
+                <div class="page-header__source">
+                    <label for="site">Source</label>
+                    <select id="site" name="site" class="site-select">
+                        {% for scraper in scrapers %}
+                        <option value="{{ scraper.id }}" {% if scraper.id == default_site %}selected{% endif %}>{{ scraper.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+            </header>
 
-    <main>
-        <section aria-labelledby="search-heading">
-            <h2 id="search-heading" class="visually-hidden">Search</h2>
+            <main>
+                <section aria-labelledby="search-heading">
+                    <h2 id="search-heading" class="visually-hidden">Search</h2>
 
-            <search role="search" aria-label="Site search">
-                <form action="/" method="get">
-                    <fieldset>
-                        <legend class="visually-hidden">Search query</legend>
-
+                    <div class="search-controls">
                         <div class="search-bar">
                             <label for="q" class="visually-hidden">Keywords</label>
                             <input
                                 type="search"
                                 id="q"
                                 name="q"
-                                placeholder="What do you want to scrape?"
+                                placeholder="{{ search_placeholder }}"
                                 autocomplete="off"
                                 required
                             />
                             <button type="submit">Search</button>
                         </div>
-                    </fieldset>
-                </form>
-            </search>
-        </section>
-    </main>
+                    </div>
+                </section>
+            </main>
+        </form>
+    </search>
+    </div>
 </body>
 </html>

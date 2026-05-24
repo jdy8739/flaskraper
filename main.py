@@ -1,10 +1,6 @@
-from flask import Flask, render_template
+from flaskraper import create_app
 
-app = Flask("flaskraper")
+app = create_app()
 
-
-@app.route("/")
-def home():
-    return render_template("home.html")
-
-app.run("localhost", 3333)
+if __name__ == "__main__":
+    app.run("localhost", 3333)
