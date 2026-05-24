@@ -9,6 +9,10 @@ from flaskraper.scrapers.web3_careers import (
     scrap_jobs_in_web3careers,
     scrap_pages_in_web3careers,
 )
+from flaskraper.scrapers.we_work_remotely import (
+    scrap_jobs_in_weworkremotely,
+    scrap_pages_in_weworkremotely,
+)
 
 BuildUrl = Callable[[str], str]
 ScrapPages = Callable
@@ -44,6 +48,16 @@ SCRAPERS: dict[str, ScraperConfig] = {
         scrap_pages=scrap_pages_in_web3careers,
         scrap_jobs=scrap_jobs_in_web3careers,
         search_placeholder="Try python, rust, or solidity",
+    ),
+    "weworkremotely": ScraperConfig(
+        id="weworkremotely",
+        name="We Work Remotely",
+        build_url=lambda query: (
+            f"https://weworkremotely.com/remote-jobs/search?term={query}"
+        ),
+        scrap_pages=scrap_pages_in_weworkremotely,
+        scrap_jobs=scrap_jobs_in_weworkremotely,
+        search_placeholder="Try python, react, or design",
     ),
 }
 
